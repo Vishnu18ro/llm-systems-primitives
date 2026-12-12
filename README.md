@@ -6,9 +6,9 @@ Every module isolates a core algorithmic bottleneck modeled after modern AI infe
 
 ## Design Principles
 
-• Zero High-Level Frameworks: No LangChain, LlamaIndex, or external caching wrappers. Pure stdlib (collections, heapq, bisect, asyncio, mmap) and numpy.
-• Strict Complexity Guarantees: Every component enforces explicit time and auxiliary memory bounds documented in docstrings and verified via deterministic assertions.
-• Production Hygiene: Strict static type annotations (typing), @dataclass contracts, lazy generator streaming (yield), and boundary edge-case coverage.
+- **Zero High-Level Frameworks:** No LangChain, LlamaIndex, or external caching wrappers. Implementations use Python Standard Library (`collections`, `heapq`, `bisect`, `asyncio`, `mmap`, etc.) and NumPy.
+- **Strict Complexity Guarantees:** Every component is designed around explicit time and auxiliary-memory bounds, documented in its implementation and evaluated through invariant tests and targeted performance benchmarks.
+- **Production Hygiene:** Strict static type annotations (`typing`), `@dataclass` contracts where appropriate, lazy generator streaming (`yield`), and deterministic edge-case coverage.
 
 ## System Architecture
 
@@ -144,6 +144,7 @@ The architecture illustrates representative production applications and data rel
 The stated bounds describe the intended algorithmic implementations under their specified assumptions. For example, two-way stream merging is O(N + M) with O(1) auxiliary space, while k-way merging uses a heap of size K. Exact p95 estimation requires a quantile estimator in addition to the two-heap exact-median structure. Full edit-script reconstruction for WER also requires more than score-only dynamic programming.
 
 ---
+
 ## Target Package Layout
 
 ```text
